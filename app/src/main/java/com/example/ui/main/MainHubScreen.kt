@@ -68,9 +68,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.rounded.Casino
+import androidx.compose.material.icons.rounded.Stars
+import androidx.compose.material.icons.rounded.Style
 import com.example.R
 import com.example.data.LobbyEntry
 import com.example.data.UserProfile
+import com.example.ui.ArcadeGameType
 import com.example.ui.PortalUiState
 import com.example.ui.components.IdentityInfoRow
 import com.example.ui.components.VerifiedStatusPill
@@ -85,6 +89,7 @@ fun MainHubScreen(
     userProfile: UserProfile?,
     lobbyEntries: List<LobbyEntry>,
     onOpenPortal: () -> Unit,
+    onOpenArcadeGame: (ArcadeGameType) -> Unit,
     onOpenLobbyUrl: (url: String, entryId: String?) -> Unit,
     onAddLobbyEntry: (title: String, subtitle: String, url: String, category: String) -> Unit,
     onDeleteLobbyEntry: (entryId: String) -> Unit,
@@ -120,6 +125,51 @@ fun MainHubScreen(
                 onOpenAdminControl = onOpenAdminControl,
                 onEmailSupport = onEmailSupport
             )
+        }
+
+        item(key = "featured_vercel_games_hub") {
+            FeaturedVercelGamesCard(
+                onPlayAllGames = {
+                    onOpenLobbyUrl(PortalUiState.DEFAULT_PORTAL_URL, null)
+                }
+            )
+        }
+
+        item(key = "builtin_arcade_header") {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SectionHeader(title = stringResource(R.string.arcade_section_title))
+                Text(
+                    text = stringResource(R.string.arcade_section_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        item(key = "builtin_arcade_games") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                BuiltInGameRowCard(
+                    icon = Icons.Rounded.Stars,
+                    title = stringResource(R.string.game_lucky_wheel_title),
+                    description = stringResource(R.string.game_lucky_wheel_desc),
+                    testTag = "arcade_card_lucky_wheel",
+                    onPlay = { onOpenArcadeGame(ArcadeGameType.LUCKY_WHEEL) }
+                )
+                BuiltInGameRowCard(
+                    icon = Icons.Rounded.Casino,
+                    title = stringResource(R.string.game_dice_clash_title),
+                    description = stringResource(R.string.game_dice_clash_desc),
+                    testTag = "arcade_card_dice_clash",
+                    onPlay = { onOpenArcadeGame(ArcadeGameType.DICE_CLASH) }
+                )
+                BuiltInGameRowCard(
+                    icon = Icons.Rounded.Style,
+                    title = stringResource(R.string.game_treasure_pick_title),
+                    description = stringResource(R.string.game_treasure_pick_desc),
+                    testTag = "arcade_card_treasure_pick",
+                    onPlay = { onOpenArcadeGame(ArcadeGameType.TREASURE_PICK) }
+                )
+            }
         }
 
         item {
@@ -812,6 +862,154 @@ private fun SectionHeader(title: String) {
         color = MaterialTheme.colorScheme.onBackground,
         modifier = Modifier.padding(top = 4.dp)
     )
+}
+
+@Composable
+private fun FeaturedVercelGamesCard(
+    onPlayAllGames: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("featured_vercel_games_card"),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                modifier = Modifier.size(48.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.SportsEsports,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.lobby_vercel_card_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(R.string.lobby_vercel_card_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Button(
+                onClick = onPlayAllGames,
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("play_vercel_games_button"),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = stringResource(R.string.action_play_vercel),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BuiltInGameRowCard(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    testTag: String,
+    onPlay: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(testTag),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                modifier = Modifier.size(44.dp)
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Button(
+                onClick = onPlay,
+                modifier = Modifier
+                    .height(48.dp)
+                    .testTag("${testTag}_play_button"),
+                shape = MaterialTheme.shapes.medium
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.action_play_now))
+            }
+        }
+    }
 }
 
 @Composable

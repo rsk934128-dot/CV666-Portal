@@ -117,9 +117,16 @@ class PortalFirestoreRepository(
                 if (existingEntries.isEmpty) {
                     val starterEntries = listOf(
                         LobbyEntry(
-                            title = "CV666 Main Lobby",
-                            subtitle = "Direct mobile login & primary portal arena",
+                            title = "CV666 Game Arena",
+                            subtitle = "Play all featured games on cv666-portal.vercel.app",
                             targetUrl = DEFAULT_LOBBY_URL,
+                            category = "Arcade",
+                            playCount = 0L
+                        ),
+                        LobbyEntry(
+                            title = "CV666 Mobile Login",
+                            subtitle = "Direct mobile login portal endpoint",
+                            targetUrl = "https://www.cv666.net/m/login",
                             category = "Portal",
                             playCount = 0L
                         ),
@@ -279,10 +286,38 @@ class PortalFirestoreRepository(
             Result.failure(e)
         }
 
+    suspend fun recordArcadeGameResult(
+        userId: String,
+        coinsWon: Long,
+        scoreEarned: Long
+    ): Result<Unit> =
+        try {
+            val uid = requireUserId(userId)
+            require(coinsWon in 0L..500L) { "Invalid coin reward range." }
+            require(scoreEarned in 0L..500L) { "Invalid score reward range." }
+            db.collection(COLLECTION_USERS)
+                .document(uid)
+                .update(
+                    mapOf(
+                        "walletBalance" to FieldValue.increment(coinsWon),
+                        "totalScore" to FieldValue.increment(scoreEarned),
+                        "gamesPlayed" to FieldValue.increment(1L),
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+                .await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, "$COLLECTION_USERS/$userId")
+            Result.failure(e)
+        }
+
     companion object {
         const val COLLECTION_USERS = "users"
         const val COLLECTION_LOBBY_ENTRIES = "lobbyEntries"
-        const val DEFAULT_LOBBY_URL = "https://www.cv666.net/m/login"
+        const val DEFAULT_LOBBY_URL = "https://cv666-portal.vercel.app/"
         const val INITIAL_WELCOME_COINS = 100L
         const val DAILY_BONUS_COINS = 50L
         const val DAILY_BONUS_SCORE = 50L

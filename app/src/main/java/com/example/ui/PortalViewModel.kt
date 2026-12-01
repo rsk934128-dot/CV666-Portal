@@ -36,8 +36,15 @@ enum class AppDestination {
     PORTAL,
     PROFILE,
     DEVELOPER,
+    ARCADE_GAME,
     ADMIN_LOGIN,
     ADMIN_DASHBOARD
+}
+
+enum class ArcadeGameType {
+    LUCKY_WHEEL,
+    DICE_CLASH,
+    TREASURE_PICK
 }
 
 enum class SupportTopic {
@@ -77,12 +84,14 @@ data class PortalUiState(
     val isProfileLoading: Boolean = false,
     val lobbyEntries: List<LobbyEntry> = emptyList(),
     val isLobbyLoading: Boolean = false,
-    val cloudSyncError: String? = null
+    val cloudSyncError: String? = null,
+    val activeArcadeGame: ArcadeGameType = ArcadeGameType.LUCKY_WHEEL
 ) {
     companion object {
         const val APP_DOMAIN = "cv666-bdt.firebaseapp.com"
         const val SUPPORT_EMAIL = "cv666mjl@gmail.com"
-        const val DEFAULT_PORTAL_URL = "https://www.cv666.net/m/login"
+        const val DEFAULT_PORTAL_URL = "https://cv666-portal.vercel.app/"
+        const val LEGACY_LOGIN_URL = "https://www.cv666.net/m/login"
     }
 }
 
@@ -323,6 +332,32 @@ class PortalViewModel(
         if (currentUserId.isBlank()) return
         viewModelScope.launch {
             val result = repo.claimDailyBonus(currentUserId)
+            onComplete(result)
+        }
+    }
+
+    fun openArcadeGame(gameType: ArcadeGameType) {
+        _uiState.update {
+            it.copy(
+                activeArcadeGame = gameType,
+                currentDestination = AppDestination.ARCADE_GAME
+            )
+        }
+    }
+
+    fun selectArcadeGame(gameType: ArcadeGameType) {
+        _uiState.update { it.copy(activeArcadeGame = gameType) }
+    }
+
+    fun recordArcadeGameResult(
+        coinsWon: Long,
+        scoreEarned: Long,
+        onComplete: (Result<Unit>) -> Unit = {}
+    ) {
+        val repo = repository ?: return
+        if (currentUserId.isBlank()) return
+        viewModelScope.launch {
+            val result = repo.recordArcadeGameResult(currentUserId, coinsWon, scoreEarned)
             onComplete(result)
         }
     }

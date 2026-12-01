@@ -2,6 +2,7 @@ package com.example
 
 import com.example.data.ThemeMode
 import com.example.ui.AppDestination
+import com.example.ui.ArcadeGameType
 import com.example.ui.PortalTab
 import com.example.ui.PortalUiState
 import com.example.ui.PortalViewModel
@@ -52,6 +53,8 @@ class ExampleUnitTest {
 
     @Test
     fun securityUtilAcceptsHttpsAndRejectsUnsafeSchemes() {
+        assertEquals("https://cv666-portal.vercel.app/", PortalUiState.DEFAULT_PORTAL_URL)
+        assertTrue(SecurityUtil.isValidHttpsUrl("https://cv666-portal.vercel.app/"))
         assertTrue(SecurityUtil.isValidHttpsUrl("https://www.cv666.net/m/login"))
         assertTrue(SecurityUtil.isValidHttpsUrl("https://cv666-bdt.firebaseapp.com"))
         assertFalse(SecurityUtil.isValidHttpsUrl("http://www.cv666.net/m/login"))
@@ -109,5 +112,23 @@ class ExampleUnitTest {
         viewModel.selectTab(PortalTab.PROFILE)
         assertEquals(AppDestination.PROFILE, viewModel.uiState.value.currentDestination)
         assertEquals(PortalTab.PROFILE, viewModel.uiState.value.selectedTab)
+    }
+
+    @Test
+    fun arcadeGameNavigationSwitchesGameAndReturnsHome() {
+        val viewModel = PortalViewModel()
+        assertEquals(ArcadeGameType.LUCKY_WHEEL, viewModel.uiState.value.activeArcadeGame)
+
+        viewModel.openArcadeGame(ArcadeGameType.DICE_CLASH)
+        assertEquals(AppDestination.ARCADE_GAME, viewModel.uiState.value.currentDestination)
+        assertEquals(ArcadeGameType.DICE_CLASH, viewModel.uiState.value.activeArcadeGame)
+
+        viewModel.selectArcadeGame(ArcadeGameType.TREASURE_PICK)
+        assertEquals(AppDestination.ARCADE_GAME, viewModel.uiState.value.currentDestination)
+        assertEquals(ArcadeGameType.TREASURE_PICK, viewModel.uiState.value.activeArcadeGame)
+
+        viewModel.navigateBackToHome()
+        assertEquals(AppDestination.MAIN_HUB, viewModel.uiState.value.currentDestination)
+        assertEquals(PortalTab.OVERVIEW, viewModel.uiState.value.selectedTab)
     }
 }

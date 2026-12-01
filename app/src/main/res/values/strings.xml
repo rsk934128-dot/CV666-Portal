@@ -2,7 +2,7 @@
     <string name="app_name">CV666 Portal</string>
     <string name="portal_domain">cv666-bdt.firebaseapp.com</string>
     <string name="support_email">cv666mjl@gmail.com</string>
-    <string name="portal_url">https://www.cv666.net/m/login</string>
+    <string name="portal_url">https://cv666-portal.vercel.app/</string>
 
     <!-- Navigation -->
     <string name="nav_overview">Lobby</string>
@@ -24,8 +24,31 @@
     <!-- Game Lobby & Overview Screen -->
     <string name="overview_badge">VERIFIED PORTAL</string>
     <string name="overview_hero_title">CV666 Gaming &amp; Portal</string>
-    <string name="overview_hero_subtitle">Launch the live login portal, explore synced lobby shortcuts, and track your profile wallet.</string>
-    <string name="action_open_portal">Open Login Portal</string>
+    <string name="overview_hero_subtitle">Launch cv666-portal.vercel.app to play all games, explore synced shortcuts, and track your wallet.</string>
+    <string name="action_open_portal">Play Games Portal</string>
+    <string name="lobby_vercel_card_title">CV666 All Games Hub</string>
+    <string name="lobby_vercel_card_desc">Play all games directly on cv666-portal.vercel.app</string>
+    <string name="action_play_vercel">Play All Games</string>
+    <string name="arcade_section_title">CV666 Built-in Arcade Games</string>
+    <string name="arcade_section_subtitle">Play instantly inside the app and sync virtual coins &amp; score.</string>
+    <string name="game_lucky_wheel_title">CV666 Lucky Wheel</string>
+    <string name="game_lucky_wheel_desc">Spin the 8-slot prize wheel for virtual coins.</string>
+    <string name="game_dice_clash_title">CV666 Dice Clash</string>
+    <string name="game_dice_clash_desc">Predict Low, Lucky 7, or High on twin dice.</string>
+    <string name="game_treasure_pick_title">CV666 Treasure Pick</string>
+    <string name="game_treasure_pick_desc">Flip mystery cards to collect bonus coins.</string>
+    <string name="action_play_now">Play</string>
+    <string name="arcade_spin_button">Spin Wheel</string>
+    <string name="arcade_spinning">Spinning…</string>
+    <string name="arcade_roll_dice_button">Roll Dice</string>
+    <string name="arcade_new_round_button">Shuffle Cards</string>
+    <string name="arcade_pick_hint">Tap any mystery card to reveal your virtual coin reward.</string>
+    <string name="arcade_reward_toast">+%1$d coins &amp; +%2$d score added!</string>
+    <string name="arcade_dice_low">Low (2–6)</string>
+    <string name="arcade_dice_seven">Lucky 7</string>
+    <string name="arcade_dice_high">High (8–12)</string>
+    <string name="arcade_win_banner">Nice! +%1$d Coins • +%2$d Pts</string>
+    <string name="arcade_try_again_banner">Rolled %1$d — +%2$d Participation Pts</string>
     <string name="action_open_external_browser">Open in Browser</string>
     <string name="action_email_support">Email Support</string>
     <string name="action_copy_url">Copy URL</string>
@@ -74,7 +97,7 @@
     <string name="profile_syncing">Syncing cloud profile…</string>
 
     <!-- Portal WebView Screen -->
-    <string name="portal_loading">Connecting to cv666.net…</string>
+    <string name="portal_loading">Connecting to cv666-portal.vercel.app…</string>
     <string name="portal_cd_back">Navigate back in portal</string>
     <string name="portal_cd_forward">Navigate forward in portal</string>
     <string name="portal_cd_reload">Reload portal page</string>

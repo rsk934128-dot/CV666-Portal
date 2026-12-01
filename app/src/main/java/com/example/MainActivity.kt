@@ -98,6 +98,7 @@ import com.example.ui.components.launchSupportEmail
 import com.example.ui.components.openExternalUrl
 import com.example.ui.dashboard.AdminDashboardScreen
 import com.example.ui.developer.DeveloperInfoScreen
+import com.example.ui.games.ArcadeGamesScreen
 import com.example.ui.main.MainHubScreen
 import com.example.ui.profile.ProfileWalletScreen
 import com.example.ui.splash.SplashScreen
@@ -488,6 +489,9 @@ fun CV666PortalApp(
                             userProfile = uiState.userProfile,
                             lobbyEntries = uiState.lobbyEntries,
                             onOpenPortal = { viewModel.openPortal() },
+                            onOpenArcadeGame = { gameType ->
+                                viewModel.openArcadeGame(gameType)
+                            },
                             onOpenLobbyUrl = { url, entryId ->
                                 viewModel.openPortalUrl(url, entryId)
                             },
@@ -598,6 +602,23 @@ fun CV666PortalApp(
                             },
                             onThemeModeSelected = viewModel::setThemeMode,
                             onSignOut = onSignOut,
+                            modifier = contentModifier
+                        )
+
+                        AppDestination.ARCADE_GAME -> ArcadeGamesScreen(
+                            activeGame = uiState.activeArcadeGame,
+                            userProfile = uiState.userProfile,
+                            onSelectGame = viewModel::selectArcadeGame,
+                            onRewardEarned = { coins, score ->
+                                viewModel.recordArcadeGameResult(coins, score) { result ->
+                                    result.onSuccess {
+                                        if (coins > 0L) {
+                                            showMessage(context.getString(R.string.arcade_reward_toast, coins, score))
+                                        }
+                                    }
+                                }
+                            },
+                            onBackToLobby = { viewModel.navigateBackToHome() },
                             modifier = contentModifier
                         )
 

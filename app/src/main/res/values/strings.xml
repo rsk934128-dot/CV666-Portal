@@ -1,0 +1,171 @@
+<resources>
+    <string name="app_name">CV666 Portal</string>
+    <string name="portal_domain">cv666-bdt.firebaseapp.com</string>
+    <string name="support_email">cv666mjl@gmail.com</string>
+    <string name="portal_url">https://www.cv666.net/m/login</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Lobby</string>
+    <string name="nav_portal">Portal</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_developer">Developer</string>
+
+    <!-- Google Sign-In Screen -->
+    <string name="auth_title">Sign in to CV666 Portal</string>
+    <string name="auth_subtitle">Access the mobile gaming lobby, synced wallet balance, and live portal controls with your Google account.</string>
+    <string name="action_sign_in_google">Continue with Google</string>
+    <string name="auth_signing_in">Signing in with Google…</string>
+    <string name="auth_cancelled_toast">Google sign-in was cancelled</string>
+    <string name="auth_cloud_sync_badge">CLOUD SYNC &amp; LOBBY ACCESS</string>
+    <string name="auth_feature_lobby">Instant Portal &amp; Game Lobby</string>
+    <string name="auth_feature_wallet">Cloud-Synced Score &amp; Wallet</string>
+    <string name="auth_feature_security">Encrypted HTTPS WebView</string>
+
+    <!-- Game Lobby & Overview Screen -->
+    <string name="overview_badge">VERIFIED PORTAL</string>
+    <string name="overview_hero_title">CV666 Gaming &amp; Portal</string>
+    <string name="overview_hero_subtitle">Launch the live login portal, explore synced lobby shortcuts, and track your profile wallet.</string>
+    <string name="action_open_portal">Open Login Portal</string>
+    <string name="action_open_external_browser">Open in Browser</string>
+    <string name="action_email_support">Email Support</string>
+    <string name="action_copy_url">Copy URL</string>
+    <string name="action_copy_email">Copy Email</string>
+    <string name="quick_identity_title">App &amp; Developer Identity</string>
+    <string name="label_app_domain">App Name</string>
+    <string name="label_support_email">Support Email</string>
+    <string name="label_login_endpoint">Login Portal</string>
+    <string name="label_connection_security">HTTPS TLS Encrypted</string>
+    <string name="quick_actions_title">Portal Control Grid</string>
+    <string name="quick_action_portal_desc">Launch the mobile login page inside the integrated secure browser.</string>
+    <string name="quick_action_support_desc">Reach developer support directly or compose a message.</string>
+    <string name="lobby_card_profile_title">Profile &amp; Wallet</string>
+    <string name="lobby_card_profile_desc">View Google account stats, coins, and total score.</string>
+    <string name="lobby_card_admin_title">Admin Control</string>
+    <string name="lobby_card_admin_desc">Manage broadcast notice board &amp; portal URL.</string>
+    <string name="lobby_shortcuts_title">Synced Game &amp; Portal Lobby</string>
+    <string name="action_add_lobby_item">Add Shortcut</string>
+    <string name="lobby_empty_title">No lobby shortcuts yet</string>
+    <string name="lobby_empty_desc">Pin an HTTPS game or portal URL to launch it anytime from your synced lobby.</string>
+    <string name="lobby_play_count_format">%1$d launches</string>
+    <string name="action_launch_entry">Play / Open</string>
+    <string name="cd_delete_lobby_entry">Remove lobby shortcut</string>
+    <string name="dialog_add_lobby_title">Pin Game / Portal Shortcut</string>
+    <string name="field_lobby_title">Shortcut Title</string>
+    <string name="field_lobby_title_hint">e.g., Live Casino Lobby</string>
+    <string name="field_lobby_subtitle">Description</string>
+    <string name="field_lobby_subtitle_hint">e.g., Fast mobile lobby shortcut</string>
+    <string name="field_lobby_url">HTTPS Target URL</string>
+    <string name="field_lobby_category">Category</string>
+    <string name="action_save_shortcut">Save Shortcut</string>
+    <string name="shortcut_added_toast">Lobby shortcut saved to cloud</string>
+    <string name="shortcut_deleted_toast">Lobby shortcut removed</string>
+    <string name="error_lobby_title_required">Please enter a title (1–60 characters).</string>
+
+    <!-- Profile & Wallet Screen -->
+    <string name="profile_header_verified">GOOGLE VERIFIED ACCOUNT</string>
+    <string name="profile_wallet_title">Player Wallet &amp; Score</string>
+    <string name="label_wallet_coins">Wallet Coins</string>
+    <string name="label_total_score">Total Score</string>
+    <string name="label_games_played">Sessions</string>
+    <string name="action_claim_daily_bonus">Claim +50 Daily Coins</string>
+    <string name="bonus_claimed_toast">+50 coins &amp; +50 score added to wallet</string>
+    <string name="action_sign_out">Sign Out of Google</string>
+    <string name="signed_out_toast">Signed out successfully</string>
+    <string name="profile_syncing">Syncing cloud profile…</string>
+
+    <!-- Portal WebView Screen -->
+    <string name="portal_loading">Connecting to cv666.net…</string>
+    <string name="portal_cd_back">Navigate back in portal</string>
+    <string name="portal_cd_forward">Navigate forward in portal</string>
+    <string name="portal_cd_reload">Reload portal page</string>
+    <string name="portal_cd_open_browser">Open in external browser</string>
+    <string name="portal_cd_copy_url">Copy portal URL</string>
+    <string name="portal_error_title">Unable to reach portal</string>
+    <string name="portal_error_subtitle">Check your internet connection or open the login page in your device browser.</string>
+    <string name="action_retry">Retry Connection</string>
+
+    <!-- Developer & Support Screen -->
+    <string name="dev_header_title">Developer Info</string>
+    <string name="dev_header_subtitle">Official application details and support contact for cv666-bdt.firebaseapp.com.</string>
+    <string name="dev_card_details">Application Metadata</string>
+    <string name="label_version">App Version</string>
+    <string name="label_package_id">Application ID</string>
+    <string name="label_platform">Platform</string>
+    <string name="value_platform">Android (Jetpack Compose)</string>
+    <string name="dev_support_composer_title">Contact Developer Support</string>
+    <string name="dev_support_composer_desc">Prepare a support email addressed to cv666mjl@gmail.com using your email app.</string>
+    <string name="field_topic">Topic</string>
+    <string name="field_subject">Subject</string>
+    <string name="field_subject_hint">e.g., Login assistance for CV666</string>
+    <string name="field_message">Message</string>
+    <string name="field_message_hint">Describe your question or issue…</string>
+    <string name="action_send_email">Compose Email</string>
+    <string name="topic_login">Login Access</string>
+    <string name="topic_technical">Technical Issue</string>
+    <string name="topic_general">General Inquiry</string>
+
+    <!-- Feedback Messages -->
+    <string name="copied_email_toast">Support email copied to clipboard</string>
+    <string name="copied_url_toast">Portal URL copied to clipboard</string>
+    <string name="copied_domain_toast">App domain copied to clipboard</string>
+    <string name="no_email_app_toast">No email app found. Support email copied instead.</string>
+    <string name="no_browser_app_toast">No external browser found to open link.</string>
+    <string name="error_empty_message">Please enter a subject or message before composing.</string>
+
+    <!-- Network Connectivity Banner -->
+    <string name="network_offline_banner">No internet connection. Check Wi-Fi or mobile data.</string>
+    <string name="network_online_restored">Connection restored</string>
+    <string name="network_status_online">Online</string>
+    <string name="network_status_offline">Offline</string>
+
+    <!-- Theme & Splash -->
+    <string name="appearance_title">Appearance</string>
+    <string name="appearance_desc">Choose between System, Dark, or Light theme.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="cd_toggle_light_mode">Switch to light mode</string>
+    <string name="cd_toggle_dark_mode">Switch to dark mode</string>
+    <string name="splash_tagline">Gaming Lobby &amp; Secure Portal</string>
+
+    <!-- Admin Panel -->
+    <string name="admin_panel_title">Admin Panel</string>
+    <string name="admin_panel_subtitle">Manage app notice board and portal endpoint.</string>
+    <string name="admin_setup_title">Create Admin Password</string>
+    <string name="admin_setup_desc">Set a private password (at least 6 characters) to protect admin controls on this device.</string>
+    <string name="admin_login_title">Admin Login</string>
+    <string name="admin_login_desc">Enter your admin password to unlock dashboard controls.</string>
+    <string name="field_admin_password">Admin Password</string>
+    <string name="field_confirm_password">Confirm Password</string>
+    <string name="action_create_admin">Save Password &amp; Unlock</string>
+    <string name="action_unlock_admin">Unlock Admin Panel</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_lock_admin">Lock Panel</string>
+    <string name="error_password_too_short">Password must be at least 6 characters.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="error_invalid_password">Incorrect password. Please try again.</string>
+    <string name="admin_notice_card_title">App Notice Board</string>
+    <string name="admin_notice_card_desc">Broadcast an announcement banner on the Overview screen.</string>
+    <string name="field_notice_hint">Write an announcement or notice for users…</string>
+    <string name="action_save_notice">Save &amp; Broadcast Notice</string>
+    <string name="action_clear_notice">Clear Notice</string>
+    <string name="admin_url_card_title">Portal Endpoint URL</string>
+    <string name="admin_url_card_desc">Only secure HTTPS URLs are permitted for the integrated portal.</string>
+    <string name="field_portal_url">Portal HTTPS URL</string>
+    <string name="action_update_url">Update URL</string>
+    <string name="action_reset_default">Reset Default</string>
+    <string name="error_invalid_https_url">Enter a valid https:// URL with a host name.</string>
+    <string name="notice_saved_toast">Notice board updated</string>
+    <string name="notice_cleared_toast">Notice board cleared</string>
+    <string name="url_updated_toast">Portal URL updated</string>
+    <string name="url_reset_toast">Portal URL reset to default</string>
+    <string name="overview_notice_badge">NOTICE</string>
+    <string name="cd_toggle_password_visibility">Toggle password visibility</string>
+    <string name="dev_admin_access_title">Admin Controls</string>
+    <string name="dev_admin_access_desc">Open password-protected notice &amp; URL settings (or long-press the top logo).</string>
+    <string name="action_open_admin">Open</string>
+    <string name="action_admin_control">Admin Control</string>
+    <string name="master_dashboard_title">Master Control Dashboard</string>
+    <string name="action_back_to_home">Back to Home</string>
+    <string name="cd_navigate_back">Navigate back</string>
+</resources>

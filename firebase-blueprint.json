@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, wallet coin balance, and gaming score metadata isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the parent document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address from Google Sign-In."
+        },
+        "walletBalance": {
+          "type": "integer",
+          "description": "Virtual portal wallet balance in coins."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Cumulative portal and game lobby points."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Number of launched portal or game sessions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "walletBalance",
+        "totalScore",
+        "gamesPlayed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LobbyEntry": {
+      "title": "LobbyEntry",
+      "description": "User-pinned HTTPS game lobby or portal shortcut synced to the user's cloud collection.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Short display title of the game or portal entry."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Brief description shown in the lobby card."
+        },
+        "targetUrl": {
+          "type": "string",
+          "description": "Validated HTTPS endpoint URL opened in the portal WebView."
+        },
+        "category": {
+          "type": "string",
+          "description": "Lobby category label such as Arcade, Live, or Portal."
+        },
+        "playCount": {
+          "type": "integer",
+          "description": "Total launches recorded for this shortcut."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the shortcut was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "targetUrl",
+        "category",
+        "playCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-isolated user profile, wallet balance, and score stats."
+    },
+    "/users/{userId}/lobbyEntries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LobbyEntry"
+      },
+      "description": "Owner-isolated game lobby and portal shortcuts."
+    }
+  }
+}

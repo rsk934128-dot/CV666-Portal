@@ -1,0 +1,6 @@
+{
+  "name": "CV666 Portal",
+  "description": "Official mobile access portal and developer support hub for cv666-bdt.firebaseapp.com.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

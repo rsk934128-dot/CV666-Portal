@@ -108,6 +108,7 @@ import com.example.utils.NetworkUtil
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -169,12 +170,14 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 fun CV666AuthGatedRoot(showSplashOnLaunch: Boolean = true) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
-    val auth = remember { Firebase.auth }
+    val auth = remember { runCatching { Firebase.auth }.getOrNull() }
     val authManager = remember(auth) { AuthManager(auth) }
     val prefsManager = remember(context) { PrefsManager(context.applicationContext) }
     val networkUtil = remember(context) { NetworkUtil(context.applicationContext) }
 
-    val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
+    val currentUser by remember(auth) {
+        auth?.authStateFlow() ?: flowOf(null)
+    }.collectAsStateWithLifecycle(initialValue = auth?.currentUser)
     val themeMode by prefsManager.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
     val isOnline by networkUtil.isOnline.collectAsStateWithLifecycle(initialValue = true)
 
@@ -192,7 +195,7 @@ fun CV666AuthGatedRoot(showSplashOnLaunch: Boolean = true) {
     val cancelledToast = stringResource(R.string.auth_cancelled_toast)
 
     LaunchedEffect(showSplash) {
-        if (!showSplash && activity != null && auth.currentUser == null) {
+        if (!showSplash && activity != null && auth?.currentUser == null) {
             delay(250L)
             authManager.attemptAutoSignIn(activity)
         }

@@ -1,5 +1,6 @@
 package com.example.data
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.util.Log
@@ -10,7 +11,6 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -42,14 +42,28 @@ fun FirebaseAuth.authStateFlow(): Flow<FirebaseUser?> = callbackFlow {
 }
 
 class AuthManager(
-    private val auth: FirebaseAuth = Firebase.auth
+    private val auth: FirebaseAuth? = runCatching { Firebase.auth }.getOrNull()
 ) {
+    @SuppressLint("DiscouragedApi")
+    private fun resolveDefaultWebClientId(context: Context): String {
+        val resId = context.resources.getIdentifier(
+            "default_web_client_id",
+            "string",
+            context.packageName
+        )
+        return if (resId != 0) context.getString(resId) else ""
+    }
+
     suspend fun attemptAutoSignIn(activity: Activity) {
-        if (auth.currentUser != null) return
+        val firebaseAuth = auth ?: return
+        if (firebaseAuth.currentUser != null) return
+        val serverClientId = resolveDefaultWebClientId(activity)
+        if (serverClientId.isBlank()) return
+
         val credentialManager = CredentialManager.create(activity)
         val googleIdOption = GetGoogleIdOption.Builder()
             .setFilterByAuthorizedAccounts(true)
-            .setServerClientId(activity.getString(R.string.default_web_client_id))
+            .setServerClientId(serverClientId)
             .setAutoSelectEnabled(true)
             .build()
 
@@ -65,7 +79,7 @@ class AuthManager(
             ) {
                 val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data)
                 val firebaseCredential = GoogleAuthProvider.getCredential(googleIdToken.idToken, null)
-                auth.signInWithCredential(firebaseCredential).await()
+                firebaseAuth.signInWithCredential(firebaseCredential).await()
             }
         } catch (e: CancellationException) {
             throw e
@@ -79,10 +93,19 @@ class AuthManager(
     }
 
     suspend fun signInWithGoogle(activity: Activity): GoogleSignInResult {
+        val firebaseAuth = auth
+            ?: return GoogleSignInResult.Error(
+                "Firebase is not configured in this build (missing google-services.json)."
+            )
+        val serverClientId = resolveDefaultWebClientId(activity)
+        if (serverClientId.isBlank()) {
+            return GoogleSignInResult.Error(
+                "Google Sign-In client ID missing. Please configure google-services.json."
+            )
+        }
+
         val credentialManager = CredentialManager.create(activity)
-        val signInWithGoogleOption = GetSignInWithGoogleOption.Builder(
-            activity.getString(R.string.default_web_client_id)
-        ).build()
+        val signInWithGoogleOption = GetSignInWithGoogleOption.Builder(serverClientId).build()
 
         val request = GetCredentialRequest.Builder()
             .addCredentialOption(signInWithGoogleOption)
@@ -96,7 +119,7 @@ class AuthManager(
             ) {
                 val googleIdToken = GoogleIdTokenCredential.createFrom(credential.data)
                 val firebaseCredential = GoogleAuthProvider.getCredential(googleIdToken.idToken, null)
-                auth.signInWithCredential(firebaseCredential).await()
+                firebaseAuth.signInWithCredential(firebaseCredential).await()
                 GoogleSignInResult.Success
             } else {
                 GoogleSignInResult.Error("Unexpected credential type received.")
@@ -116,7 +139,7 @@ class AuthManager(
 
     suspend fun signOut(context: Context) {
         withContext(NonCancellable) {
-            auth.signOut()
+            auth?.signOut()
             runCatching {
                 CredentialManager.create(context.applicationContext)
                     .clearCredentialState(ClearCredentialStateRequest())

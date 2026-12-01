@@ -63,7 +63,8 @@ This repository includes an automated GitHub Actions workflow (`.github/workflow
 
 1. **Automatic Build on Push:** Pushing to `main` / `master` builds the APK and uploads it under **Actions → Artifacts**.
 2. **Publish a GitHub Release:** Push a version tag (for example, `v1.0.0`) or run the workflow manually from the **Actions** tab with a release tag to publish the `.apk` directly on the **Releases** page.
-3. **Signed Release APK (Optional):** Add the following secrets in **Settings → Secrets and variables → Actions**:
+3. **Firebase & Signed Release Secrets (Optional):** Add secrets in **Settings → Secrets and variables → Actions**:
+   - `GOOGLE_SERVICES_JSON` (or `GOOGLE_SERVICES_JSON_BASE64`) — Contents of `app/google-services.json` so Google Sign-In and Firestore work in GitHub-built APKs
    - `RELEASE_KEYSTORE_BASE64` — Base64-encoded upload keystore (`.jks`, key alias `upload`)
    - `STORE_PASSWORD` — Keystore password
    - `KEY_PASSWORD` — Key password

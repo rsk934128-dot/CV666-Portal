@@ -135,11 +135,31 @@ jobs:
           path: ${{ steps.build_apk.outputs.apk_path }}
           retention-days: 30
 
+      - name: Resolve Release Tag
+        id: release_meta
+        env:
+          INPUT_RELEASE_TAG: ${{ inputs.release_tag }}
+          REF_NAME: ${{ github.ref_name }}
+          IS_TAG: ${{ startsWith(github.ref, 'refs/tags/') }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ "$IS_TAG" = "true" ]; then
+            TAG="$REF_NAME"
+          elif [ -n "$INPUT_RELEASE_TAG" ]; then
+            TAG="$INPUT_RELEASE_TAG"
+          else
+            TAG="v1.0.${RUN_NUMBER}"
+            if git ls-remote --tags origin "refs/tags/${TAG}" | grep -q .; then
+              TAG="v1.0.${RUN_NUMBER}-${GITHUB_RUN_ID}"
+            fi
+          fi
+          echo "tag_name=${TAG}" >> "$GITHUB_OUTPUT"
+
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
-          name: CV666 Portal (${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }})
+          tag_name: ${{ steps.release_meta.outputs.tag_name }}
+          name: CV666 Portal (${{ steps.release_meta.outputs.tag_name }})
           files: ${{ steps.build_apk.outputs.apk_path }}
+          make_latest: true
           generate_release_notes: true
